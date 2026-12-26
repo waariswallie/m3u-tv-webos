@@ -33,7 +33,8 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: 16
-      - run: node -e "require('./webos/service/server.js').createServer({ root: '.' })"
+      - run: |
+          node -e "require('./webos/service/server.js').createServer({ root: '.' })"
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: '3.50.4'

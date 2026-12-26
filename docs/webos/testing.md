@@ -25,7 +25,8 @@ upstream's [mock API](https://github.com/m3ue/api-tester) as the server.
 | Arrows, OK, Back, exit dialog | – | yes | **no** |
 | Play, Pause, Stop, Channel up | – | yes | **no** |
 | Rewind, Fast-forward, Channel down | – | **no** | **no** |
-| Magic Remote pointer and wheel | – | **no** | **no** |
+| Magic Remote pointer | – | mouse clicks | **no** |
+| Magic Remote wheel | – | **no** | **no** |
 | Returning after the app was in the background | – | **no** | **no** |
 
 ## Assumptions to check on the TV
