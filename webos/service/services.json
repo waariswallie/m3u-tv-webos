@@ -1,0 +1,10 @@
+{
+  "id": "io.github.waariswallie.m3utv.server",
+  "description": "Local web server for M3U TV",
+  "services": [
+    {
+      "name": "io.github.waariswallie.m3utv.server",
+      "description": "Local web server for M3U TV"
+    }
+  ]
+}

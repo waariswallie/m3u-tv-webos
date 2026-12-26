@@ -1,0 +1,7 @@
+{
+  "name": "io.github.waariswallie.m3utv.server",
+  "version": "1.5.0",
+  "description": "Serves the M3U TV web build on 127.0.0.1 and proxies M3U Editor",
+  "main": "service.js",
+  "license": "GPL-3.0-or-later"
+}

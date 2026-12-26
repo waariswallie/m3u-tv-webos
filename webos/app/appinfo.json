@@ -1,0 +1,16 @@
+{
+  "id": "io.github.waariswallie.m3utv",
+  "version": "1.5.0",
+  "vendor": "m3u-tv-webos (unofficial port of m3ue/m3u-tv)",
+  "type": "web",
+  "main": "index.html",
+  "title": "M3U TV",
+  "appDescription": "TV front-end for M3U Editor",
+  "icon": "icon.png",
+  "largeIcon": "largeIcon.png",
+  "bgColor": "#0a0a0f",
+  "iconColor": "#0a0a0f",
+  "splashBackground": "splash.png",
+  "resolution": "1920x1080",
+  "disableBackHistoryAPI": true
+}
