@@ -67,6 +67,7 @@ import 'package:m3u_tv/shared/host_platform.dart';
 import 'package:m3u_tv/shared/image_quality_scope.dart';
 import 'package:m3u_tv/shared/media_browsing_widgets.dart';
 import 'package:m3u_tv/shared/notification_toast.dart';
+import 'package:m3u_tv/shared/webos_platform.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:window_manager/window_manager.dart';
 
@@ -443,7 +444,7 @@ class AppShellState extends ConsumerState<AppShell>
   /// was then dropped by [_isBackEcho], so Back did nothing at the top level
   /// no matter how often it was pressed.
   static bool get _usesExplicitBackExit =>
-      defaultTargetPlatform == TargetPlatform.android;
+      isWebOsTv || defaultTargetPlatform == TargetPlatform.android;
 
   static const Duration _backExitWindow = Duration(seconds: 2);
 
@@ -460,6 +461,12 @@ class AppShellState extends ConsumerState<AppShell>
       _backExitTimer?.cancel();
       _lastBackPress = null;
       _goToStartPage(startRoute);
+      return true;
+    }
+
+    // The TV shows its own exit dialog, so no second press is needed.
+    if (isWebOsTv) {
+      webOsPlatformBack();
       return true;
     }
 

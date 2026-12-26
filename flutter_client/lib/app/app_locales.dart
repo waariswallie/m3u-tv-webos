@@ -14,10 +14,14 @@ const List<LocalizationsDelegate<dynamic>> appLocalizationsDelegates = [
 ];
 
 /// [AppLocalizations.supportedLocales] as handed to Flutter's `Localizations`,
-/// each passed through [qualifiedAppLocale].
-final List<Locale> appSupportedLocales = List.unmodifiable(
-  AppLocalizations.supportedLocales.map(qualifiedAppLocale),
-);
+/// each passed through [qualifiedAppLocale]. English goes first: Flutter falls
+/// back to the first entry for a device language the app isn't translated to,
+/// and the generated list is alphabetical, which made that German.
+final List<Locale> appSupportedLocales = List.unmodifiable([
+  const Locale('en'),
+  for (final locale in AppLocalizations.supportedLocales)
+    if (locale.languageCode != 'en') qualifiedAppLocale(locale),
+]);
 
 /// The locale every `Text` inherits as its paragraph locale, which also picks
 /// the Han glyph forms platform font fallback uses. Chinese names its script

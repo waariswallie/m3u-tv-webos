@@ -1,3 +1,5 @@
+> **This is an unofficial fork that packages M3U TV for LG webOS TVs.** Installation, build and test status: [docs/webos/README.md](docs/webos/README.md). Everything below is the original README.
+
 # m3u tv
 
 ![logo](./favicon.png)

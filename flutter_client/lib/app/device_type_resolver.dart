@@ -3,12 +3,14 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:m3u_tv/app/app_shell.dart';
 import 'package:m3u_tv/shared/host_platform.dart';
+import 'package:m3u_tv/shared/webos_platform.dart';
 
 const MethodChannel _deviceInfoChannel = MethodChannel('m3u_tv/device_info');
 
 Future<bool> resolveNativeTelevisionHint({
   MethodChannel channel = _deviceInfoChannel,
 }) async {
+  if (isWebOsTv) return true;
   if (defaultTargetPlatform != TargetPlatform.android) return false;
 
   try {
