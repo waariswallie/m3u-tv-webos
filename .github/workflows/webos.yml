@@ -39,6 +39,11 @@ jobs:
         with:
           flutter-version: '3.50.4'
           cache: true
+      - name: Install native-asset build deps
+        # As in ci.yml: `flutter test` builds window_manager's native code.
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q libgtk-3-dev libx11-dev libxi-dev
       - name: Analyze and test the shared code this port touches
         working-directory: flutter_client
         run: |
